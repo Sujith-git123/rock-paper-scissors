@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rock Paper Scissors</title>
+
+<style>
+:root {
+  --neon: #8b5cf6;
+  --pink: #ec4899;
+  --cyan: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #1e1b4b, #020617);
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+/* Glow background blobs */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+}
+
+body::before {
+  background: var(--neon);
+  top: 10%;
+  left: 10%;
+}
+
+body::after {
+  background: var(--pink);
+  bottom: 10%;
+  right: 10%;
+}
+
+.game {
+  width: 360px;
+  padding: 30px;
+  text-align: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 30px rgba(139, 92, 246, 0.4),
+    inset 0 0 20px rgba(255,255,255,0.08);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.choices {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0;
+}
+
+button {
+  width: 90px;
+  height: 90px;
+  font-size: 36px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(145deg, #312e81, #1e1b4b);
+  box-shadow:
+    0 0 15px rgba(139, 92, 246, 0.6),
+    inset 0 0 12px rgba(255,255,255,0.12);
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow:
+    0 0 30px var(--neon),
+    inset 0 0 18px rgba(255,255,255,0.2);
+}
+button:active {
+  transform: scale(0.95);
+}
+.result {
+  min-height: 80px;
+  font-size: 18px;
+  line-height: 1.5;
+  animation: fadeIn 0.4s ease;
+}
+.win {
+  color: #22c55e;
+  text-shadow: 0 0 12px #22c55e;
+}
+.lose {
+  color: #ef4444;
+  text-shadow: 0 0 12px #ef4444;
+}
+.draw {
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="game">
+  <h1>ROCK • PAPER • SCISSORS</h1>
+
+  <div class="choices">
+    <button onclick="play('rock')">🪨</button>
+    <button onclick="play('paper')">📄</button>
+    <button onclick="play('scissors')">✂️</button>
+  </div>
+
+  <div class="result" id="result">
+    Make your move ✨
+  </div>
+</div>
+<script>
+function play(user) {
+  const choices = ["rock", "paper", "scissors"];
+  const cpu = choices[Math.floor(Math.random() * 3)];
+  const resultDiv = document.getElementById("result");
+
+  let resultClass = "";
+  let message = "";
+
+  if (user === cpu) {
+    message = "🤝 Draw!";
+    resultClass = "draw";
+  } else if (
+    (user === "rock" && cpu === "scissors") ||
+    (user === "paper" && cpu === "rock") ||
+    (user === "scissors" && cpu === "paper")
+  ) {
+    message = "🎉 You Win!";
+    resultClass = "win";
+  } else {
+    message = "💀 You Lose!";
+    resultClass = "lose";
+  }
+  resultDiv.className = "result " + resultClass;
+  resultDiv.innerHTML = `
+    You chose <b>${user}</b><br>
+    Computer chose <b>${cpu}</b><br><br>
+    <b>${message}</b>
+  `;
+}
+</script>
+
+</body>
+</html>
